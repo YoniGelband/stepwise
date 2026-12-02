@@ -1,0 +1,259 @@
+{
+  "slug": "first-solve-to-under-1-minute",
+  "subject": "Rubik's Cube",
+  "title": "First solve to under 1 minute",
+  "goal": "Solve a scrambled 3x3 Rubik's Cube in under 1 minute",
+  "teacher": "Leila Gharani",
+  "channel_url": "https://www.youtube.com/channel/UCJtUOos_MwJa_Ewii-R3cJA",
+  "stages": [
+    {
+      "name": "The cube",
+      "from": 1,
+      "to": 1,
+      "colour": "green"
+    },
+    {
+      "name": "White layer",
+      "from": 2,
+      "to": 3,
+      "colour": "white"
+    },
+    {
+      "name": "Middle layer",
+      "from": 4,
+      "to": 4,
+      "colour": "orange"
+    },
+    {
+      "name": "Yellow layer",
+      "from": 5,
+      "to": 8,
+      "colour": "yellow"
+    },
+    {
+      "name": "Gate",
+      "from": 9,
+      "to": 9,
+      "colour": "red"
+    },
+    {
+      "name": "Speed",
+      "from": 10,
+      "to": 12,
+      "colour": "blue"
+    }
+  ],
+  "display": {
+    "eyebrow": "Rubik's Cube masterclass",
+    "theme": "cube",
+    "colours": [
+      "green",
+      "white",
+      "orange",
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "finale": {
+      "title": "Under 1 minute.",
+      "text": "Every level is done. Scramble it and go again."
+    }
+  },
+  "levels": [
+    {
+      "title": "How the cube is built",
+      "why": "Theory only, nothing to practise: centres decide the colour of a side, edges have 2 colours and sit between 2 centres, corners have 3 colours. Every later step uses these words.",
+      "video": {
+        "id": "0Ti5CKsQLts",
+        "start": 45,
+        "end": 201,
+        "title": "Easiest Rubik's Cube Tutorial You'll EVER Need!"
+      },
+      "tasks": []
+    },
+    {
+      "title": "White cross",
+      "why": "Every solve starts here: 4 white edges around the white centre, each one also matching the centre on its side.",
+      "video": {
+        "id": "0Ti5CKsQLts",
+        "start": 201,
+        "end": 462,
+        "title": "Easiest Rubik's Cube Tutorial You'll EVER Need!"
+      },
+      "tasks": [
+        {
+          "text": "Follow the clip with your own cube in your hands, pausing after every move. You are done when the white centre has 4 white edges around it and the other colour of each edge matches the centre on its side. Then scramble and do it again without the clip.",
+          "pass": "White crosses from a fresh scramble, every side colour matching its centre",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "title": "White corners",
+      "why": "The corners finish the white face and the whole first layer.",
+      "video": {
+        "id": "0Ti5CKsQLts",
+        "start": 462,
+        "end": 847,
+        "title": "Easiest Rubik's Cube Tutorial You'll EVER Need!"
+      },
+      "tasks": [
+        {
+          "text": "Follow the clip with your own cube in your hands, pausing after every move. For each white corner, read its other 2 colours to see which 2 centres it belongs between before you move it. You are done when the white face is complete and the side colours match all the way round.",
+          "pass": "Whole white layers from a scramble, side colours matching all the way round",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Second layer",
+      "why": "4 edges fill the middle layer, and two thirds of the cube are done.",
+      "video": {
+        "id": "0Ti5CKsQLts",
+        "start": 847,
+        "end": 1203,
+        "title": "Easiest Rubik's Cube Tutorial You'll EVER Need!"
+      },
+      "tasks": [
+        {
+          "text": "Follow the clip with your own cube in your hands, pausing after every move. Only edges with no yellow on them belong in the middle layer. You are done when the bottom 2 layers are solved on all 4 sides.",
+          "pass": "First 2 layers complete from a scramble",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Yellow cross",
+      "why": "The last layer starts with a yellow cross on top. The corners do not matter yet.",
+      "video": {
+        "id": "0Ti5CKsQLts",
+        "start": 1203,
+        "end": 1414,
+        "title": "Easiest Rubik's Cube Tutorial You'll EVER Need!"
+      },
+      "tasks": [
+        {
+          "text": "Follow the clip with your own cube in your hands, pausing after every move. Look only at the yellow edges on top: you start from a dot, an L or a line, and each one is held a certain way before the moves. You are done when the top shows a yellow cross.",
+          "pass": "Yellow crosses, each starting from a scramble",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Line up the yellow edges",
+      "why": "The yellow cross also has to match the side centres, like the white cross did.",
+      "video": {
+        "id": "0Ti5CKsQLts",
+        "start": 1414,
+        "end": 1665,
+        "title": "Easiest Rubik's Cube Tutorial You'll EVER Need!"
+      },
+      "tasks": [
+        {
+          "text": "Follow the clip with your own cube in your hands, pausing after every move. You are done when all 4 edges of the yellow cross match the centres on their sides.",
+          "pass": "Yellow crosses with all 4 side colours lined up, each starting from a scramble",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Place the yellow corners",
+      "why": "Each corner goes to its own spot first. Twisted is fine at this point.",
+      "video": {
+        "id": "0Ti5CKsQLts",
+        "start": 1665,
+        "end": 1882,
+        "title": "Easiest Rubik's Cube Tutorial You'll EVER Need!"
+      },
+      "tasks": [
+        {
+          "text": "Follow the clip with your own cube in your hands, pausing after every move. A corner is in the right spot when its 3 colours are the 3 centres around it, even if it is twisted. You are done when all 4 are in their spots.",
+          "pass": "Cubes with all 4 yellow corners in the right spots, each starting from a scramble",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Twist corners: solved",
+      "why": "The last step. The cube looks scrambled in the middle of it: keep going exactly as shown and it comes back.",
+      "video": {
+        "id": "0Ti5CKsQLts",
+        "start": 1882,
+        "end": 2119,
+        "title": "Easiest Rubik's Cube Tutorial You'll EVER Need!"
+      },
+      "tasks": [
+        {
+          "text": "Follow the clip with your own cube in your hands, pausing after every move. This is the step where most people slip, so go slowly and never turn the whole cube unless the clip does.",
+          "pass": "Full solves from a scramble",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Gate before speed",
+      "why": "Speed comes from doing the same solve with fewer pauses, so the solve has to be automatic first. Start the speed levels only when both are true.",
+      "video": null,
+      "tasks": [
+        {
+          "text": "Solve the cube from memory: no video, no notes, no hints.",
+          "pass": "Full solves in a row with no help",
+          "count": 5
+        },
+        {
+          "text": "Time a solve with a stopwatch or a cube timer app. This is your starting time.",
+          "pass": "Solves under 3:00",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Turn with your fingers",
+      "why": "Turning every face with your whole wrist is the biggest brake on a beginner. A cheap speed cube helps a lot here: a stiff cube forces wrist turns.",
+      "video": {
+        "id": "RM0m5Kw_F48",
+        "start": 95,
+        "end": 142,
+        "title": "10 Rubik's Cube Tips Every Beginner Should Know",
+        "channel": "J Perm"
+      },
+      "tasks": [
+        {
+          "text": "Solve the whole cube with finger turns only: wrists turn only the right and left sides, index fingers push the top. No whole-hand turns.",
+          "pass": "Full solves using finger tricks only",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Cross without the daisy",
+      "why": "Building the daisy on the yellow side first and then flipping each piece down is easy to learn but slow. Putting each white edge straight into the white cross saves about half the moves.",
+      "video": {
+        "id": "M-vKaV2NbEo",
+        "start": 37,
+        "end": 265,
+        "title": "Solving the Cross | Beginner CFOP",
+        "channel": "CubeHead"
+      },
+      "tasks": [
+        {
+          "text": "Build the white cross directly, with no daisy on the yellow side. For each white edge, see which layer it is in (top, middle or bottom) and use the move for that case from the clip. Go slowly at first: every edge must also match the centre on its side.",
+          "pass": "White crosses with no daisy, every side colour matching its centre",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "title": "Under 1 minute",
+      "why": "The goal: everything you practised, in one timed solve.",
+      "video": null,
+      "tasks": [
+        {
+          "text": "Scramble the cube, start a timer and solve it.",
+          "pass": "Solve the cube in under a minute",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

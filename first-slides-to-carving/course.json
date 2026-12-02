@@ -1,7 +1,67 @@
 {
-  "title": "Snowboarding: first slides to carving (Malcolm Moore)",
+  "slug": "first-slides-to-carving",
+  "subject": "Snowboarding",
+  "title": "First slides to carving",
   "goal": "Carve linked turns with an unbroken pencil-line S track, controlling speed with turn shape",
   "teacher": "Malcolm Moore",
+  "channel_url": "https://www.youtube.com/@MalcolmMoore",
+  "stages": [
+    {
+      "name": "First slides",
+      "from": 1,
+      "to": 2,
+      "colour": "green"
+    },
+    {
+      "name": "Side slips",
+      "from": 3,
+      "to": 6,
+      "colour": "green"
+    },
+    {
+      "name": "First turns",
+      "from": 7,
+      "to": 9,
+      "colour": "blue"
+    },
+    {
+      "name": "Posture and gate",
+      "from": 10,
+      "to": 11,
+      "colour": "red"
+    },
+    {
+      "name": "Carving",
+      "from": 12,
+      "to": 17,
+      "colour": "black"
+    }
+  ],
+  "display": {
+    "eyebrow": "Snowboard masterclass",
+    "legend": [
+      {
+        "label": "Beginner",
+        "colour": "green"
+      },
+      {
+        "label": "Turning",
+        "colour": "blue"
+      },
+      {
+        "label": "Gate",
+        "colour": "red"
+      },
+      {
+        "label": "Carving",
+        "colour": "black"
+      }
+    ],
+    "finale": {
+      "title": "You can carve.",
+      "text": "Every level is done. Go and leave some pencil lines."
+    }
+  },
   "levels": [
     {
       "title": "Skating, front foot strapped in",
