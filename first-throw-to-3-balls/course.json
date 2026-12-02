@@ -48,7 +48,7 @@
   "levels": [
     {
       "title": "Drops are part of it",
-      "why": "Theory only, nothing to practise: every juggler drops, all the time. A drop tells you which throw to fix, so pick the ball up and go again.",
+      "why": "Theory only, nothing to practice: every juggler drops, all the time. A drop tells you which throw to fix, so pick the ball up and go again.",
       "video": {
         "id": "Eg0k9cZWUDY",
         "start": 54,
@@ -149,7 +149,7 @@
     },
     {
       "title": "Fix your throws",
-      "why": "Almost everyone hits the same problems here: handing the second ball across instead of throwing it, throwing forwards, or two different heights.",
+      "why": "Almost everyone hits the same problems here: handing the second ball across instead of throwing it, throwing forward, or two different heights.",
       "video": {
         "id": "Eg0k9cZWUDY",
         "start": 600,
@@ -158,7 +158,7 @@
       },
       "tasks": [
         {
-          "text": "Find your own mistake in the clip and use its fix. Then do exchanges back and forth, changing the starting hand each time, without walking forwards.",
+          "text": "Find your own mistake in the clip and use its fix. Then do exchanges back and forth, changing the starting hand each time, without walking forward.",
           "pass": "Sets of 10 exchanges in a row, both balls to the same height",
           "count": 5
         }

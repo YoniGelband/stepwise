@@ -1,0 +1,339 @@
+{
+  "slug": "first-jump-to-landing-it",
+  "subject": "Backflip",
+  "title": "First jump to landing it",
+  "goal": "Land 3 clean standing backflips on grass",
+  "teacher": "Bob Reese",
+  "channel_url": "https://www.youtube.com/channel/UCOOw_13nkOTxEv-ZI3Hg0SQ",
+  "stages": [
+    {
+      "name": "Before you start",
+      "from": 1,
+      "to": 2,
+      "colour": "green"
+    },
+    {
+      "name": "Jump",
+      "from": 3,
+      "to": 3,
+      "colour": "green"
+    },
+    {
+      "name": "Learn to fall",
+      "from": 4,
+      "to": 9,
+      "colour": "blue"
+    },
+    {
+      "name": "Back handspring",
+      "from": 10,
+      "to": 12,
+      "colour": "red"
+    },
+    {
+      "name": "Backflip",
+      "from": 13,
+      "to": 14,
+      "colour": "black"
+    }
+  ],
+  "display": {
+    "eyebrow": "Backflip masterclass",
+    "theme": "gym",
+    "colours": [
+      "green",
+      "green",
+      "blue",
+      "red",
+      "black"
+    ],
+    "safety": "A backflip can cause serious injury, including to the head, neck and spine. This course does not replace a qualified coach. Practice on soft, flat grass with clear space around you, never alone and never when tired, and do not skip a level: each one teaches the safe way out of the next. If you have an injury or a health condition, ask a doctor first. You practice at your own risk.",
+    "finale": {
+      "title": "Landed.",
+      "text": "Every level is done. Keep it safe and keep it clean."
+    }
+  },
+  "levels": [
+    {
+      "title": "Why a backflip turns",
+      "why": "Theory only, nothing to practice: the turn comes from your chest going back while your hips push forward as you jump. Tucking only speeds up a turn you already started.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 52,
+        "end": 107,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": []
+    },
+    {
+      "title": "Film yourself",
+      "why": "A guide, nothing to tick: your body is often not doing what you think it is, so film your attempts and check them against this list. Come back to this clip whenever you get stuck on a level.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 371,
+        "end": 441,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": []
+    },
+    {
+      "title": "Jump high",
+      "why": "Height is what gives you time to get around. Most failed backflips are jumps that were too low.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 28,
+        "end": 51,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": [
+        {
+          "text": "The arm swing, feet on the ground. Start with your arms straight up. Swing them back to just behind your hips while you bend your knees and hips a little, chest up, eyes forward. Then swing them straight up and rise onto your toes until your whole body is one straight line. Do not jump yet. Rest about 1 minute between sets.",
+          "pass": "Sets of 10 arm swings ending on your toes in a straight line",
+          "count": 2
+        },
+        {
+          "text": "Now the same swing with a jump. Push through your toes at the top of the swing and leave the ground with your arms straight up by your ears, body in one straight line. Land in the same spot. Every jump as high as you can. Rest about 1 minute between sets.",
+          "pass": "Sets of 10 full-height jumps, chest up, landing where you took off",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Handstand: low kick",
+      "why": "Fear goes away when you know how to fail. Before every step you learn the safe way out of it, starting with the lowest kick.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 108,
+        "end": 190,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": [
+        {
+          "text": "Stand with one foot in front. Put both hands flat on the ground, shoulder-width apart, arms straight. Kick your back leg up just enough that both feet leave the ground for a moment: no higher than your knees. Land on the foot you pushed off with. Rest about 1 minute between sets.",
+          "pass": "Sets of 10 kick-ups with the feet barely off the ground",
+          "count": 3
+        },
+        {
+          "text": "Same small kick, but kick a little to one side, so your feet land beside where they started, like the very start of a cartwheel. Always turn to the same side: pick the one that feels natural. Rest about 1 minute between sets.",
+          "pass": "Sets of 10 low kick-ups that land to the side",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Handstand: halfway",
+      "why": "The same two moves, one step higher. Do not go higher until turning out to the side feels automatic.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 150,
+        "end": 190,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": [
+        {
+          "text": "Kick up until your feet reach about hip height, so your legs are roughly level with the ground. Arms straight, eyes on the ground between your hands. Come down the way you went up. Rest about 1 minute between sets.",
+          "pass": "Sets of 10 kick-ups to hip height, landing on your feet",
+          "count": 3
+        },
+        {
+          "text": "Kick to hip height and a little to the side. Let your body turn and step down one foot after the other, facing sideways. You should never feel yourself tipping onto your back. Rest about 1 minute between sets.",
+          "pass": "Sets of 10 halfway kick-ups where you turn and step down to the side",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Handstand: all the way",
+      "why": "Now the full handstand. You are not learning to hold it: you are learning that going too far is safe.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 150,
+        "end": 190,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": [
+        {
+          "text": "Kick up until your legs are straight above you for a moment, then come down the way you went up. If you feel yourself going past the top, turn out to the side as you practiced. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 kick-ups that reach a full handstand for a moment",
+          "count": 3
+        },
+        {
+          "text": "Kick a little too hard on purpose. As you pass the top, turn your body to the side and step down, one foot after the other. Never land on your back. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 handstands you fall out of by turning and landing on your feet",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Cartwheel: low",
+      "why": "The turn-out you just learned, with your hands placed a little sideways. It is your way out of everything that follows.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 190,
+        "end": 222,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": [
+        {
+          "text": "Start like the handstand kick, but turn both hands a quarter of the way to the side. Kick low, about knee height, and let your feet travel over to the other side of your hands, landing one after the other. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 low cartwheels: hands a quarter turned, feet at knee height",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Cartwheel: halfway",
+      "why": "Turn the hands a little more and kick a little harder each try.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 190,
+        "end": 222,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": [
+        {
+          "text": "Turn your hands halfway to the side and kick harder, so your legs pass at about hip height. Arms straight. Land one foot, then the other, facing sideways. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 cartwheels with the legs passing at hip height",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Cartwheel: full",
+      "why": "A real cartwheel: hands fully sideways, legs over the top.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 190,
+        "end": 222,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": [
+        {
+          "text": "Place your hands fully sideways, one after the other in a line. Kick hard enough that your legs pass straight over the top. Land one foot, then the other, and stand up facing the way you came from. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 full cartwheels with the legs over the top, landing on your feet",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Walk around your hand",
+      "why": "The first move backward, from a deep squat so there is almost nowhere to fall.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 222,
+        "end": 248,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": [
+        {
+          "text": "Squat as low as you can. Put one hand flat on the ground behind you, fingers pointing away from your body. Keep that hand planted and walk your feet around it until you face forward again, then stand up. Slow and controlled, as many small steps as you need. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 slow walks around one hand",
+          "count": 3
+        },
+        {
+          "text": "The same walk around your hand, a little faster each time, until it is one smooth move with 3 steps or fewer. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 fast walks around one hand, 3 steps or fewer",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Crooked back handspring",
+      "why": "Both hands now, and fewer steps each time, until your feet go over in one jump. It goes over the side, not over the top. That is fine.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 244,
+        "end": 262,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": [
+        {
+          "text": "From the deep squat, reach back and to the side with both hands and put them on the ground. Walk your feet around your hands with 2 or 3 steps until you face forward again. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 turns over both hands with 2 or 3 steps",
+          "count": 3
+        },
+        {
+          "text": "The same, with only 1 extra step: hands down, one step, feet land. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 turns over both hands with only 1 extra step",
+          "count": 3
+        },
+        {
+          "text": "No extra steps. From the squat, both hands go down and both feet leave the ground together and land together. This is a crooked back handspring. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 crooked back handsprings with no extra steps",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Straight over the top",
+      "why": "The hardest step for most people. The teacher's own count is about 50 tries that still look crooked before it goes straight. Take it slowly.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 262,
+        "end": 328,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": [
+        {
+          "text": "Start from standing with your knees bent, not from the deep squat. Swing your arms a little more over your head each try instead of out to the side, and jump a little more. It will still land crooked. If it goes wrong, turn out to the side as you practiced. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 back handsprings that go more over the top than the last set",
+          "count": 5
+        },
+        {
+          "text": "Swing your arms faster and almost straight up, jump harder, and push your hips forward and up as you leave the ground: closed hips cannot go over the top. Your hands should land nearly behind you. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 back handsprings with the hips pushed up, landing almost straight",
+          "count": 5
+        },
+        {
+          "text": "Arms swing straight up and back, both hands land together behind you, and both feet come straight over the top and land together. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 back handsprings straight over the top, landing on your feet",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "title": "Take the hands away",
+      "why": "A back handspring is how you fail a backflip safely. Now jump more up, use your hands less, and then not at all.",
+      "video": {
+        "id": "YW8FPY7VGjE",
+        "start": 328,
+        "end": 370,
+        "title": "HOW TO BACKFLIP (On Grass With No Equipment)"
+      },
+      "tasks": [
+        {
+          "text": "Do your back handspring, but jump more up than back: swing your arms straight up, not back toward the ground. Your hands should reach the ground later and carry less of your weight. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 high back handsprings with light hands",
+          "count": 3
+        },
+        {
+          "text": "Jump higher still, and pull your knees in toward your chest after you finish the jump, never before. Let only your fingertips brush the ground. Rest about 1 minute between sets.",
+          "pass": "Sets of 5 back handsprings where only the fingertips touch",
+          "count": 3
+        },
+        {
+          "text": "Same jump, same knee pull, and leave your hands out. If it feels wrong in the air, put your hands down: it becomes the back handspring you already know. Rest 1 to 2 minutes between attempts and stop when you are tired.",
+          "pass": "Backflips landed on your feet with no hands",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "title": "3 clean backflips",
+      "why": "The goal: a backflip you can count on, taking off and landing in nearly the same spot.",
+      "video": null,
+      "tasks": [
+        {
+          "text": "Mark your take-off spot. Jump up, not back: the distance you travel backward is height you gave away. Rest 1 to 2 minutes between attempts.",
+          "pass": "Backflips landing within 1 step of the take-off spot",
+          "count": 5
+        },
+        {
+          "text": "A clean backflip: you land on your feet without your hands touching the ground, and you stay standing. Rest 1 to 2 minutes between attempts.",
+          "pass": "Clean backflips landed on your feet",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

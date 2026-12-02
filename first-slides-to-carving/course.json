@@ -60,7 +60,8 @@
     "finale": {
       "title": "You can carve.",
       "text": "Every level is done. Go and leave some pencil lines."
-    }
+    },
+    "safety": "Snowboarding can cause serious injury. Wear a helmet and wrist guards, stay on slopes that match your level, and follow the resort's rules. This course does not replace a qualified instructor. You ride at your own risk."
   },
   "levels": [
     {
@@ -133,7 +134,7 @@
     },
     {
       "title": "Diagonal side slip, toe side",
-      "why": "Moving across the slope on one edge is the first step towards turning.",
+      "why": "Moving across the slope on one edge is the first step toward turning.",
       "video": {
         "id": "lpx2kH96L_A",
         "start": 944,
@@ -176,7 +177,7 @@
       },
       "tasks": [
         {
-          "text": "From a diagonal slip, let the nose drop towards downhill until you pick up a little speed, then steer back across on the same edge. Repeat across the slope.",
+          "text": "From a diagonal slip, let the nose drop toward downhill until you pick up a little speed, then steer back across on the same edge. Repeat across the slope.",
           "pass": "Bunny hills without falling, each leaf a bit further downhill than the last",
           "count": 2
         }

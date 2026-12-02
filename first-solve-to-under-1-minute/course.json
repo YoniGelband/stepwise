@@ -62,7 +62,7 @@
   "levels": [
     {
       "title": "How the cube is built",
-      "why": "Theory only, nothing to practise: centres decide the colour of a side, edges have 2 colours and sit between 2 centres, corners have 3 colours. Every later step uses these words.",
+      "why": "Theory only, nothing to practice: centers decide the color of a side, edges have 2 colors and sit between 2 centers, corners have 3 colors. Every later step uses these words.",
       "video": {
         "id": "0Ti5CKsQLts",
         "start": 45,
@@ -73,7 +73,7 @@
     },
     {
       "title": "White cross",
-      "why": "Every solve starts here: 4 white edges around the white centre, each one also matching the centre on its side.",
+      "why": "Every solve starts here: 4 white edges around the white center, each one also matching the center on its side.",
       "video": {
         "id": "0Ti5CKsQLts",
         "start": 201,
@@ -82,8 +82,8 @@
       },
       "tasks": [
         {
-          "text": "Follow the clip with your own cube in your hands, pausing after every move. You are done when the white centre has 4 white edges around it and the other colour of each edge matches the centre on its side. Then scramble and do it again without the clip.",
-          "pass": "White crosses from a fresh scramble, every side colour matching its centre",
+          "text": "Follow the clip with your own cube in your hands, pausing after every move. You are done when the white center has 4 white edges around it and the other color of each edge matches the center on its side. Then scramble and do it again without the clip.",
+          "pass": "White crosses from a fresh scramble, every side color matching its center",
           "count": 5
         }
       ]
@@ -99,8 +99,8 @@
       },
       "tasks": [
         {
-          "text": "Follow the clip with your own cube in your hands, pausing after every move. For each white corner, read its other 2 colours to see which 2 centres it belongs between before you move it. You are done when the white face is complete and the side colours match all the way round.",
-          "pass": "Whole white layers from a scramble, side colours matching all the way round",
+          "text": "Follow the clip with your own cube in your hands, pausing after every move. For each white corner, read its other 2 colors to see which 2 centers it belongs between before you move it. You are done when the white face is complete and the side colors match all the way round.",
+          "pass": "Whole white layers from a scramble, side colors matching all the way round",
           "count": 3
         }
       ]
@@ -141,7 +141,7 @@
     },
     {
       "title": "Line up the yellow edges",
-      "why": "The yellow cross also has to match the side centres, like the white cross did.",
+      "why": "The yellow cross also has to match the side centers, like the white cross did.",
       "video": {
         "id": "0Ti5CKsQLts",
         "start": 1414,
@@ -150,8 +150,8 @@
       },
       "tasks": [
         {
-          "text": "Follow the clip with your own cube in your hands, pausing after every move. You are done when all 4 edges of the yellow cross match the centres on their sides.",
-          "pass": "Yellow crosses with all 4 side colours lined up, each starting from a scramble",
+          "text": "Follow the clip with your own cube in your hands, pausing after every move. You are done when all 4 edges of the yellow cross match the centers on their sides.",
+          "pass": "Yellow crosses with all 4 side colors lined up, each starting from a scramble",
           "count": 3
         }
       ]
@@ -167,7 +167,7 @@
       },
       "tasks": [
         {
-          "text": "Follow the clip with your own cube in your hands, pausing after every move. A corner is in the right spot when its 3 colours are the 3 centres around it, even if it is twisted. You are done when all 4 are in their spots.",
+          "text": "Follow the clip with your own cube in your hands, pausing after every move. A corner is in the right spot when its 3 colors are the 3 centers around it, even if it is twisted. You are done when all 4 are in their spots.",
           "pass": "Cubes with all 4 yellow corners in the right spots, each starting from a scramble",
           "count": 3
         }
@@ -237,15 +237,15 @@
       },
       "tasks": [
         {
-          "text": "Build the white cross directly, with no daisy on the yellow side. For each white edge, see which layer it is in (top, middle or bottom) and use the move for that case from the clip. Go slowly at first: every edge must also match the centre on its side.",
-          "pass": "White crosses with no daisy, every side colour matching its centre",
+          "text": "Build the white cross directly, with no daisy on the yellow side. For each white edge, see which layer it is in (top, middle or bottom) and use the move for that case from the clip. Go slowly at first: every edge must also match the center on its side.",
+          "pass": "White crosses with no daisy, every side color matching its center",
           "count": 5
         }
       ]
     },
     {
       "title": "Under 1 minute",
-      "why": "The goal: everything you practised, in one timed solve.",
+      "why": "The goal: everything you practiced, in one timed solve.",
       "video": null,
       "tasks": [
         {

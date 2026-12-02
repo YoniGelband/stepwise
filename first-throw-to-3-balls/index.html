@@ -85,7 +85,27 @@
   --snow: #1a1228; --card: #261b38; --ink: #f4eefb; --muted: #a99bc0; --line: #3a2c52;
   --ice: #ff5d6c; --ice-ink: #1a1228; --piste-black: #f4eefb; --locked: #453660; --track: #574672;
 }
+/* The safety notice of a course that can hurt you: on the map and on every level. */
+.safety {
+  border: 2px solid var(--piste-red); border-radius: 12px; padding: 10px 14px; margin-block: 12px 4px;
+  background: color-mix(in srgb, var(--piste-red) 9%, var(--card)); font-size: 0.92rem;
+}
+.safety strong { color: var(--piste-red); font-family: var(--display); }
+.safety p { margin: 2px 0 0; }
+.safety.compact { font-size: 0.82rem; padding: 8px 12px; margin-block: 10px; }
 .map .ball { opacity: 0.4; }
+/* The cards setting: a green felt card table. Like the cube, it is dark in both modes,
+   because cards only look right on felt. */
+:root[data-setting="cards"][data-setting="cards"] {
+  --snow: #0f3b2d; --card: #164a39; --ink: #f6f1e3; --muted: #a9c4b6; --line: #24604b;
+  --ice: #f2c14e; --ice-ink: #0f3b2d; --locked: #2f6a55; --track: #3b7a63;
+  --piste-red: #e0312f; --piste-blue: #3f8ae6; --piste-white: #f6f1e3; --piste-black: #f6f1e3;
+  color-scheme: dark;
+}
+.map .suit { font-size: 17px; fill: var(--track); opacity: 0.8; }
+.map .suit.red { fill: var(--piste-red); opacity: 0.45; }
+.map .fan-art rect { fill: #f6f1e3; stroke: #0b2a20; stroke-width: 1.4; }
+.map .fan-art text { font-size: 15px; fill: #e0312f; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -296,6 +316,12 @@ const stageOf = (n) => course.stages.find((s) => n >= s.from && n <= s.to) || co
 let intro = 0;
 const shown = (n) => n - intro;
 const isTheory = (n) => course.levels[n - 1].tasks.length === 0;
+// A video with no tasks can also sit later in the course, as a guide to come back to.
+// The number a learner sees counts only levels with tasks: the opening theory level is 0,
+// any other guide shows "i" (information), and the levels with tasks run 1, 2, 3...
+// (`shown` stays as it was: it is the level's place in the page address, #level-3.)
+const taskLevels = (upTo) => course.levels.slice(0, upTo).filter((level) => level.tasks.length).length;
+const label = (n) => !isTheory(n) ? taskLevels(n) : n === 1 ? 0 : "i";
 
 // ---- 1. Progress ----------------------------------------------------------
 // Kept on this phone only. Storage can be blocked (private windows), so every read and
@@ -442,7 +468,36 @@ const JUGGLER = `<g class="rider-art" transform="translate(-17,-50)">
   <circle cx="5" cy="10" r="2.8" fill="var(--piste-red)"/><circle cx="17" cy="-2" r="2.8" fill="var(--piste-yellow)"/>
   <circle cx="29" cy="10" r="2.8" fill="var(--piste-blue)"/></g>`;
 
+// The cards setting's scenery: the four suits down the edges of the table.
+function suits(height) {
+  let out = "";
+  const SUITS = ["♠", "♥", "♣", "♦"];
+  const suit = (x, y, k) => {
+    out += `<text class="suit ${k % 2 ? "red" : ""}" x="${x}" y="${y}" text-anchor="middle">${SUITS[k % 4]}</text>`;
+  };
+  let k = 0;
+  for (let y = 40; y < height - 20; y += 58) {
+    suit(16 + (y * 7) % 14, y + 14, k);
+    suit(W - 16 - (y * 11) % 14, y + 40, k + 1);
+    k += 2;
+  }
+  return out;
+}
+// The figure that travels along the path: a hand of three fanned cards.
+const FAN = `<g class="fan-art">${[-24, 0, 24].map((turn) =>
+  `<rect x="-10" y="-48" width="20" height="29" rx="3" transform="rotate(${turn} 0 -12)"/>`).join("")}
+  <text x="0" y="-27" text-anchor="middle">♥</text></g>`;
+
 const SETTINGS = {
+  cards: {
+    scenery: suits,
+    figure: FAN,
+    // Each stop is a playing card standing upright.
+    stop: (p, colour) => `<rect class="base" x="${p.x - 16}" y="${p.y - 21}" width="32" height="42" rx="5" fill="var(--piste-${colour})"/>`,
+    dot: () => "square",
+    ring: 28,
+    words: { go: "Let's shuffle", back: "Back to the table", map: "The path, level by level" },
+  },
   circus: {
     scenery: jugglingBalls,
     figure: JUGGLER,
@@ -471,6 +526,7 @@ const SETTINGS = {
     figure: cubeArt(),
     stop: (p, colour) => `<rect class="base" x="${p.x - 20}" y="${p.y - 20}" width="40" height="40" rx="8" fill="var(--piste-${colour})"/>`,
     dot: () => "square",
+    ring: 27,                               // the "you are here" circle must clear the square's corners
     words: { go: "Let's solve", back: "Back to the map", map: "The solve, level by level" },
   },
 };
@@ -481,8 +537,8 @@ function renderMap(arriveFrom) {
   const points = levels.map((_, i) => nodePoint(i));
   const height = TOP + (count - 1) * GAP + 70;
   const current = currentLevel();
-  const realCount = count - intro;                   // the meter counts levels with tasks only
-  const doneCount = progress.done.filter((n) => n > intro && n <= count).length;
+  const realCount = taskLevels(count);               // the meter counts levels with tasks only
+  const doneCount = progress.done.filter((n) => n <= count && !isTheory(n)).length;
   const lastDone = current ? current - 1 : count;    // the trail is solid up to here
 
   const nodes = levels.map((level, i) => {
@@ -493,10 +549,10 @@ function renderMap(arriveFrom) {
     const sign = stage.from === n
       ? `<text class="sign" x="${right ? p.x + 30 : p.x - 30}" y="${p.y - 30}" text-anchor="${right ? "start" : "end"}">${esc(stage.name)}</text>` : "";
     const shape = setting.stop(p, stage.colour);
-    const mark = state === "done" ? "✓" : shown(n);
+    const mark = state === "done" ? "✓" : label(n);
     return `${sign}<g class="node ${state} ${stage.colour}" data-level="${n}" ${state === "locked" ? "" : 'role="button" tabindex="0"'}
-              aria-label="Level ${shown(n)}:${esc(level.title)}${state === "done" ? ", done" : state === "locked" ? ", locked" : ""}">
-        <circle class="ring" cx="${p.x}" cy="${p.y}" r="${setting === SETTINGS.cube ? 27 : 22}"/>${shape}
+              aria-label="${isTheory(n) ? "Guide" : "Level " + label(n)}: ${esc(level.title)}${state === "done" ? ", done" : state === "locked" ? ", locked" : ""}">
+        <circle class="ring" cx="${p.x}" cy="${p.y}" r="${setting.ring || 22}"/>${shape}
         <text class="num" x="${p.x}" y="${p.y}">${mark}</text>
         <text class="label ${state === "locked" ? "locked" : ""}" x="${lx}" y="${p.y + 5}" text-anchor="${right ? "start" : "end"}">${esc(shortTitle(level.title))}</text>
       </g>`;
@@ -525,6 +581,7 @@ function renderMap(arriveFrom) {
       <div class="legend">
         ${(show.legend || course.stages.map((s) => ({ label: s.name, colour: s.colour }))).map((s) => `<span><i class="dot ${setting.dot(s.colour)}" style="background:var(--piste-${s.colour})"></i>${esc(s.label)}</span>`).join("")}
       </div>
+      ${safetyNotice()}
     </header>
     <svg class="map" viewBox="0 0 ${W} ${height}" role="group" aria-label="${setting.words.map}">
       ${setting.scenery(height)}
@@ -564,7 +621,14 @@ function renderMap(arriveFrom) {
   }
 }
 
-function shortTitle(title) {            // keep map labels to one short line
+// A course that can hurt you carries a safety notice (display.safety in course.json).
+// It is shown on the map and, smaller, on every level, so nobody reaches a clip without it.
+function safetyNotice(compact) {
+  if (!show.safety) return "";
+  return `<aside class="safety ${compact ? "compact" : ""}" role="note"><strong>⚠ Safety first</strong><p>${esc(show.safety)}</p></aside>`;
+}
+
+function shortTitle(title) {           // keep map labels to one short line
   const t = title.replace(/^Posture: the ski pole drill$/, "Ski pole posture drill").replace(/, front foot strapped in$/, "").replace(/, both edges$/, "").replace(/^Diagonal side slip, ([a-z]+) side$/, "Diagonal slip, $1");
   return t.length > 24 ? t.slice(0, 23) + "…" : t;
 }
@@ -596,10 +660,11 @@ function levelShell(n, body, quiet) {
     <section class="level ${stage.colour}">
       <div class="bar-top">
         <button class="round" id="back" aria-label="${setting.words.back}">${ICON.back}</button>
-        <div class="where"><span class="badge"><span>${shown(n)}</span></span>${isTheory(n) ? "Before you start" : `Level ${shown(n)} of ${course.levels.length - intro}`}</div>
+        <div class="where"><span class="badge"><span>${label(n)}</span></span>${isTheory(n) ? (n === 1 ? "Before you start" : "Guide · come back any time") : `Level ${label(n)} of ${taskLevels(course.levels.length)}`}</div>
       </div>
       <h2 class="level-title ${quiet ? "quiet" : ""}">${esc(level.title)}${quiet ? " · tasks" : ""}</h2>
       ${body}
+      ${safetyNotice(true)}
     </section>`;
 }
 
@@ -862,7 +927,7 @@ function route() {
     document.documentElement.dataset.setting = show.theme;
     // The browser's top bar takes the page's ground colour (the gym page has a light and a dark one).
     const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-    const ground = { cube: "#121316", gym: dark ? "#1b1612" : "#f6f1e7",
+    const ground = { cube: "#121316", cards: "#0f3b2d", gym: dark ? "#1b1612" : "#f6f1e7",
                      circus: dark ? "#1a1228" : "#fdf6ec" }[show.theme];
     document.querySelector('meta[name="theme-color"]').content = ground;
   }
