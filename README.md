@@ -1,4 +1,4 @@
-﻿# Stepwise
+﻿# Choopy
 
 Step-by-step masterclasses built from free YouTube lessons: watch a short clip, practice the tasks, unlock the next level.
 
