@@ -3,88 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f2a44">
+<meta name="theme-color" content="#f4f7fa">
 <title>Masterclass</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%232f80c9%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cellipse cx=%2750%27 cy=%2756%27 rx=%2734%27 ry=%2732%27 fill=%27%23FFD43B%27/%3E%3Cpath d=%27M47 22c2-8 8-10 10-6-4 0-6 3-6 7z%27 fill=%27%23FFB800%27/%3E%3Ccircle cx=%2740%27 cy=%2750%27 r=%275%27 fill=%27%231F2A37%27/%3E%3Ccircle cx=%2760%27 cy=%2750%27 r=%275%27 fill=%27%231F2A37%27/%3E%3Ccircle cx=%2741.5%27 cy=%2748.5%27 r=%271.6%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2761.5%27 cy=%2748.5%27 r=%271.6%27 fill=%27%23fff%27/%3E%3Cpath d=%27M45 58l5 6 5-6z%27 fill=%27%23FF8A00%27/%3E%3Cellipse cx=%2732%27 cy=%2762%27 rx=%275%27 ry=%273%27 fill=%27%23FFB3A7%27 opacity=%27.7%27/%3E%3Cellipse cx=%2768%27 cy=%2762%27 rx=%275%27 ry=%273%27 fill=%27%23FFB3A7%27 opacity=%27.7%27/%3E%3Cpath d=%27M17 58c-6 2-8 10-4 12 4-1 7-5 8-9z%27 fill=%27%23FFC21A%27/%3E%3Cpath d=%27M83 58c6 2 8 10 4 12-4-1-7-5-8-9z%27 fill=%27%23FFC21A%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
 <style>
 /* Layout: one column, phone first. The map is a downhill run drawn in SVG; a level opens as its own screen. */
+/* Choopy "Sky": always light, whatever the phone's setting. Blue accent on light grey, white cards,
+   yellow for the chick. Older per-course settings (cube, gym, circus, cards) keep their map
+   decorations but no longer change these colours. */
 :root {
-  --snow: #f3f7fb;          /* page ground */
+  --snow: #f4f7fa;          /* page ground: light grey */
   --card: #ffffff;
-  --ink: #0f2a44;           /* night-sky navy: text */
-  --muted: #56708a;
-  --line: #d3dfea;
-  --ice: #2f80c9;           /* accent: glacier blue */
+  --ink: #1f2a37;           /* text */
+  --muted: #8a94a3;
+  --line: #e2e8ef;
+  --ice: #38a3f1;           /* accent: sky blue */
+  --ice-deep: #1e7fc8;      /* button shadow, pressed state */
+  --ice-soft: #e3f2fd;
   --ice-ink: #ffffff;
+  --chick: #ffd43b;
   --piste-green: #2e9d5b;
   --piste-blue: #2f6fd1;
   --piste-red: #d23a3a;
   --piste-black: #10161d;
-  --piste-white: #f5f5f2;   /* three more stage colours, for courses that are not on snow */
+  --piste-white: #dfe5ec;   /* light grey, so a "white" stage still shows on the light page */
   --piste-yellow: #ffd60a;
   --piste-orange: #ff8a1f;
-  --locked: #b8c6d4;
-  --track: #9fb4c8;
-  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --locked: #c9d3de;
+  --track: #b5c3d1;
+  --display: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --body: "Nunito", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --snow: #0b1a2a; --card: #12263b; --ink: #e8f0f8; --muted: #93a9bf; --line: #24405c;
-    --ice: #5aa9ef; --ice-ink: #06121f; --piste-black: #e8f0f8; --locked: #33506c; --track: #3d5b78;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --snow: #0b1a2a; --card: #12263b; --ink: #e8f0f8; --muted: #93a9bf; --line: #24405c;
-  --ice: #5aa9ef; --ice-ink: #06121f; --piste-black: #e8f0f8; --locked: #33506c; --track: #3d5b78;
-  color-scheme: dark;
-}
-/* The cube setting: the page is the cube's black plastic and every stage is a sticker colour.
-   It is dark in both light and dark mode, because stickers only look right on black.
-   The doubled attribute makes these rules win over the dark-mode rules above. */
-:root[data-setting="cube"][data-setting="cube"] {
-  --snow: #121316; --card: #1d1f24; --ink: #f2f2ee; --muted: #a0a4ad; --line: #33363d;
-  --ice: #ffd60a; --ice-ink: #121316; --locked: #3a3d45; --track: #4a4e57;
-  --piste-green: #1fae5b; --piste-blue: #2f7de1; --piste-red: #e0312f; --piste-black: #f2f2ee;
-  color-scheme: dark;
-}
-/* The gym setting: a chalk and wooden-floor look, with a light and a dark version.
-   The doubled attribute makes these rules win over the default colours above. */
-:root[data-setting="gym"][data-setting="gym"] {
-  --snow: #f6f1e7; --card: #fffdf8; --ink: #2a2018; --muted: #7a6a58; --line: #e3d8c5;
-  --ice: #d9541e; --ice-ink: #ffffff; --locked: #cfc3ae; --track: #c9b99d;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-setting="gym"][data-setting="gym"]:not([data-theme="light"]) {
-    --snow: #1b1612; --card: #272019; --ink: #f3ece0; --muted: #b3a48f; --line: #3d3227;
-    --ice: #ff8a4a; --ice-ink: #1b1612; --piste-black: #f3ece0; --locked: #4a3d30; --track: #5c4c3b;
-  }
-}
-:root[data-setting="gym"][data-setting="gym"][data-theme="dark"] {
-  --snow: #1b1612; --card: #272019; --ink: #f3ece0; --muted: #b3a48f; --line: #3d3227;
-  --ice: #ff8a4a; --ice-ink: #1b1612; --piste-black: #f3ece0; --locked: #4a3d30; --track: #5c4c3b;
-}
 .map .print { fill: var(--track); opacity: 0.5; }
-/* The circus setting: big-top cream and red in light mode, a night tent in dark mode. */
-:root[data-setting="circus"][data-setting="circus"] {
-  --snow: #fdf6ec; --card: #ffffff; --ink: #2b1b3d; --muted: #75688a; --line: #eadfce;
-  --ice: #d62839; --ice-ink: #ffffff; --locked: #d9cfc0; --track: #cbbfae;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-setting="circus"][data-setting="circus"]:not([data-theme="light"]) {
-    --snow: #1a1228; --card: #261b38; --ink: #f4eefb; --muted: #a99bc0; --line: #3a2c52;
-    --ice: #ff5d6c; --ice-ink: #1a1228; --piste-black: #f4eefb; --locked: #453660; --track: #574672;
-  }
-}
-:root[data-setting="circus"][data-setting="circus"][data-theme="dark"] {
-  --snow: #1a1228; --card: #261b38; --ink: #f4eefb; --muted: #a99bc0; --line: #3a2c52;
-  --ice: #ff5d6c; --ice-ink: #1a1228; --piste-black: #f4eefb; --locked: #453660; --track: #574672;
-}
 /* The safety notice of a course that can hurt you: on the map and on every level. */
 .safety {
   border: 2px solid var(--piste-red); border-radius: 12px; padding: 10px 14px; margin-block: 12px 4px;
@@ -94,14 +48,6 @@
 .safety p { margin: 2px 0 0; }
 .safety.compact { font-size: 0.82rem; padding: 8px 12px; margin-block: 10px; }
 .map .ball { opacity: 0.4; }
-/* The cards setting: a green felt card table. Like the cube, it is dark in both modes,
-   because cards only look right on felt. */
-:root[data-setting="cards"][data-setting="cards"] {
-  --snow: #0f3b2d; --card: #164a39; --ink: #f6f1e3; --muted: #a9c4b6; --line: #24604b;
-  --ice: #f2c14e; --ice-ink: #0f3b2d; --locked: #2f6a55; --track: #3b7a63;
-  --piste-red: #e0312f; --piste-blue: #3f8ae6; --piste-white: #f6f1e3; --piste-black: #f6f1e3;
-  color-scheme: dark;
-}
 .map .suit { font-size: 17px; fill: var(--track); opacity: 0.8; }
 .map .suit.red { fill: var(--piste-red); opacity: 0.45; }
 .map .fan-art rect { fill: #f6f1e3; stroke: #0b2a20; stroke-width: 1.4; }
@@ -170,6 +116,54 @@ button { font: inherit; color: inherit; }
 .foot a { color: var(--ice); }
 .linkish { background: none; border: 0; padding: 0; color: var(--ice); text-decoration: underline; cursor: pointer; font-size: inherit; justify-self: start; }
 
+/* ---- Choopy map: level bubbles on a path, a banner where each stage starts --------- */
+.map .node .lip { opacity: 0.22; }
+.map .node.locked .base { fill: var(--locked); }
+.map .node.locked .lip { fill: #8c9db0; opacity: 0.5; }
+.map .node.done text.num { font-size: 18px; }
+.map .node:not(.locked) text.num { fill: var(--num, #fff); font-size: 16px; font-weight: 900; }
+.map .node.locked text.num { font-size: 13px; }
+.map .banner rect { fill: var(--band); }
+.map .banner text { font: 900 13px var(--display); letter-spacing: 0.08em; text-transform: uppercase; fill: var(--band-ink); }
+.map .banner .count { font: 800 12px var(--body); letter-spacing: 0; text-transform: none; opacity: 0.85; }
+.map .chick-at { transition: transform 1.1s cubic-bezier(.5,.05,.3,1); }
+.map .chick-at .bob { animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.about-link { justify-self: start; }
+
+/* ---- Course intro: shown before the map the first time, and from "About this course" ---- */
+.intro { display: grid; gap: 16px; padding-block: 16px 120px; }
+.intro .hero { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 18px 16px 20px;
+  background: var(--ice-soft); border-radius: 24px; }
+.intro .hero svg { width: 110px; height: 110px; }
+.intro h1 { font-size: 1.9rem; font-weight: 900; }
+.intro .box { background: var(--card); border-radius: 20px; padding: 16px 18px; box-shadow: 0 3px 0 var(--line); display: grid; gap: 8px; }
+.intro .box h2 { font-size: 0.8rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.intro .box p, .intro .box ul { margin: 0; }
+.intro .box ul { padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.intro .box li { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.intro .box li i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.intro .box li span { margin-left: auto; color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+
+/* ---- Celebration ------------------------------------------------------------- */
+.party { position: fixed; inset: 0; z-index: 60; background: rgb(244 247 250 / 0.97); display: grid; place-content: center;
+  justify-items: center; text-align: center; gap: 10px; padding: 24px max(16px, env(safe-area-inset-left, 0px)); overflow: hidden; }
+.party svg.big { width: 150px; height: 150px; animation: hop 0.9s ease-in-out infinite; }
+.party h2 { font-size: 2rem; font-weight: 900; }
+.party p { margin: 0; color: var(--muted); max-width: 30ch; }
+.party .stage-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px;
+  background: var(--ice); color: #fff; font-weight: 900; }
+.party .actions { display: grid; gap: 8px; width: min(320px, 100%); margin-top: 10px; }
+.party .pill.go { --tone: var(--ice); --tone-ink: #fff; }
+.party .mute { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); }
+.confetti { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
+@keyframes hop { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-22px) rotate(-6deg); } 60% { transform: translateY(0) rotate(4deg); } }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+/* A locked level can be watched; its tasks wait until the level before is done. */
+.lock-note { text-align: center; font-weight: 800; color: var(--muted); background: var(--ice-soft); border-radius: 14px; padding: 10px 14px; margin: 0; }
+.goals.locked .counter { opacity: 0.45; cursor: not-allowed; }
+
 /* ---- Level -------------------------------------------------------------- */
 /* --tone is the level's piste colour; buttons and the counter ring take it. */
 .level { padding-block: 8px 120px; display: grid; gap: 18px; }
@@ -183,7 +177,7 @@ button { font: inherit; color: inherit; }
 
 .bar-top { display: flex; align-items: center; gap: 12px; min-height: 48px; }
 .round { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--card); color: var(--ink);
-  display: grid; place-items: center; cursor: pointer; flex: none; box-shadow: 0 1px 3px rgb(15 42 68 / 0.12); }
+  display: grid; place-items: center; cursor: pointer; flex: none; box-shadow: 0 3px 0 var(--line); }
 .round svg { width: 22px; height: 22px; }
 .bar-top { display: grid; grid-template-columns: 44px 1fr 44px; }
 .where { justify-self: center; display: inline-flex; align-items: center; gap: 8px; font-weight: 700;
@@ -243,7 +237,9 @@ body.lock { overflow: hidden; }
 
 .pill { min-height: 52px; padding: 0 24px; border-radius: 99px; border: 0; cursor: pointer;
   font: 700 1.05rem var(--body); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.pill.go { background: var(--tone); color: var(--tone-ink); }
+.pill.go { background: var(--tone); color: var(--tone-ink); font-weight: 900;
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18); }
+.pill.go:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.18); }
 .pill.ghost { background: rgb(255 255 255 / 0.16); color: #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7); }
 .pill.wide { width: 100%; }
 .pill:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
@@ -286,7 +282,9 @@ body.lock { overflow: hidden; }
 .confirm .row { display: flex; gap: 10px; flex-wrap: wrap; }
 
 @media (prefers-reduced-motion: reduce) {
-  .map .rider, .meter .fill { transition: none; }
+  .map .rider, .meter .fill, .map .chick-at { transition: none; }
+  .map .chick-at .bob, .party svg.big { animation: none; }
+  .confetti { display: none; }
   .map .node.current .ring { animation: none; }
 }
 </style>
@@ -330,12 +328,12 @@ const label = (n) => !isTheory(n) ? taskLevels(n) : n === 1 ? 0 : "i";
 // course keeps the name it had before courses had slugs, so riders keep their progress.
 const OLD_STORE_NAMES = { "first-slides-to-carving": "mm-carving-progress-v1" };
 let STORE = "";
-let progress = { done: [], ticks: {} };   // done: level numbers; ticks: { "5": [true, false] }
+let progress = { done: [], ticks: {}, seen: false };   // done: level numbers; ticks: { "5": [2, 1] }; seen: the intro was shown
 
 function loadProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORE));
-    if (saved && Array.isArray(saved.done)) progress = { done: saved.done, ticks: saved.ticks || {} };
+    if (saved && Array.isArray(saved.done)) progress = { done: saved.done, ticks: saved.ticks || {}, seen: saved.seen || saved.done.length > 0 };
   } catch (e) { /* start fresh */ }
 }
 function saveProgress() {
@@ -346,6 +344,39 @@ const isOpen = (n) => n === 1 || isDone(n - 1) || isDone(n);
 function currentLevel() {               // the first level not yet done
   for (let n = 1; n <= course.levels.length; n++) if (!isDone(n)) return n;
   return null;                           // all done
+}
+
+// ---- The chick -----------------------------------------------------------------
+// Choopy, the yellow chick. `cheer` raises its wings and opens its beak.
+function chick(cheer) {
+  const wings = cheer
+    ? `<path d="M20 50c-10-6-14-18-8-20 5 1 9 9 12 15z" fill="#FFC21A"/><path d="M80 50c10-6 14-18 8-20-5 1-9 9-12 15z" fill="#FFC21A"/>`
+    : `<path d="M17 58c-6 2-8 10-4 12 4-1 7-5 8-9z" fill="#FFC21A"/><path d="M83 58c6 2 8 10 4 12-4-1-7-5-8-9z" fill="#FFC21A"/>`;
+  return `<ellipse cx="50" cy="56" rx="34" ry="32" fill="#FFD43B"/><path d="M47 22c2-8 8-10 10-6-4 0-6 3-6 7z" fill="#FFB800"/>
+    <circle cx="40" cy="50" r="5" fill="#1F2A37"/><circle cx="60" cy="50" r="5" fill="#1F2A37"/>
+    <circle cx="41.5" cy="48.5" r="1.6" fill="#fff"/><circle cx="61.5" cy="48.5" r="1.6" fill="#fff"/>
+    <path d="${cheer ? "M44 58q6 9 12 0z" : "M45 58l5 6 5-6z"}" fill="#FF8A00"/>
+    <ellipse cx="32" cy="62" rx="5" ry="3" fill="#FFB3A7" opacity=".7"/><ellipse cx="68" cy="62" rx="5" ry="3" fill="#FFB3A7" opacity=".7"/>
+    <path d="M42 87v5m-3 0h6M58 87v5m-3 0h6" stroke="#FF8A00" stroke-width="2.5" stroke-linecap="round"/>${wings}`;
+}
+const chickSvg = (cls, cheer) => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${chick(cheer)}</svg>`;
+
+// ---- Stage colours ------------------------------------------------------------------
+// Every course uses shades of Choopy blue: light for the first stage, darker as you go.
+// Light shades take dark numbers and text; dark shades take white.
+const SHADES = ["#9ad5fb", "#5db8f5", "#38a3f1", "#1e7fc8", "#1a649f", "#154a75"];
+function paintStages() {
+  const n = course.stages.length, css = [];
+  course.stages.forEach((stage, i) => {
+    const k = Math.round(i * (SHADES.length - 1) / Math.max(1, n - 1)), shade = SHADES[k];
+    const ink = k < 2 ? "#123a5a" : "#ffffff";
+    stage.colour = "s" + i;
+    css.push(`:root { --piste-s${i}: ${shade}; } .level.s${i} { --tone: ${shade}; --tone-ink: ${ink}; }
+      .map .s${i} { --num: ${ink}; } .map .banner.s${i} { --band: ${shade}; --band-ink: ${ink}; }`);
+  });
+  const style = document.createElement("style");
+  style.textContent = css.join("\n");
+  document.head.appendChild(style);
 }
 
 // ---- Helpers ---------------------------------------------------------------
@@ -532,34 +563,60 @@ const SETTINGS = {
 };
 let setting = SETTINGS.snow;
 
+// Where each level sits: a gentle zigzag down the screen, with extra room above the first
+// level of every stage for that stage's banner.
+const BANNER = 66;
+function mapPoints() {
+  let y = 30;
+  return course.levels.map((_, i) => {
+    const n = i + 1;
+    if (stageOf(n).from === n) y += BANNER;
+    const p = { x: W / 2 + Math.sin(i * 1.05) * 92, y };
+    y += GAP;
+    return p;
+  });
+}
+
 function renderMap(arriveFrom) {
   const levels = course.levels, count = levels.length;
-  const points = levels.map((_, i) => nodePoint(i));
-  const height = TOP + (count - 1) * GAP + 70;
+  const points = mapPoints();
+  const height = points[count - 1].y + 60;
   const current = currentLevel();
   const realCount = taskLevels(count);               // the meter counts levels with tasks only
   const doneCount = progress.done.filter((n) => n <= count && !isTheory(n)).length;
   const lastDone = current ? current - 1 : count;    // the trail is solid up to here
 
+  // One banner above the first level of each stage: its name, and how many of its levels are done.
+  const banners = course.stages.map((stage) => {
+    const top = points[stage.from - 1].y - BANNER - 10;
+    const tasks = levels.slice(stage.from - 1, stage.to).filter((l) => l.tasks.length).length;
+    const done = progress.done.filter((n) => n >= stage.from && n <= stage.to && !isTheory(n)).length;
+    return `<g class="banner ${stage.colour}"><rect x="12" y="${top}" width="${W - 24}" height="42" rx="14"/>
+      <text x="30" y="${top + 26}">${esc(stage.name)}</text>
+      ${tasks ? `<text class="count" x="${W - 30}" y="${top + 26}" text-anchor="end">${done}/${tasks}</text>` : ""}</g>`;
+  }).join("");
+
+  // Every level can be opened. A locked one shows a padlock: its video plays, its tasks wait.
   const nodes = levels.map((level, i) => {
     const n = i + 1, p = points[i], stage = stageOf(n);
     const state = isDone(n) ? "done" : n === current ? "current" : isOpen(n) ? "open" : "locked";
     const right = p.x <= W / 2;                       // label on the roomier side
-    const lx = right ? p.x + 30 : p.x - 30;
-    const sign = stage.from === n
-      ? `<text class="sign" x="${right ? p.x + 30 : p.x - 30}" y="${p.y - 30}" text-anchor="${right ? "start" : "end"}">${esc(stage.name)}</text>` : "";
-    const shape = setting.stop(p, stage.colour);
-    const mark = state === "done" ? "✓" : label(n);
-    return `${sign}<g class="node ${state} ${stage.colour}" data-level="${n}" ${state === "locked" ? "" : 'role="button" tabindex="0"'}
-              aria-label="${isTheory(n) ? "Guide" : "Level " + label(n)}: ${esc(level.title)}${state === "done" ? ", done" : state === "locked" ? ", locked" : ""}">
-        <circle class="ring" cx="${p.x}" cy="${p.y}" r="${setting.ring || 22}"/>${shape}
+    const lx = right ? p.x + 36 : p.x - 36;
+    const mark = state === "done" ? "✓" : state === "locked" ? "🔒" : label(n);
+    return `<g class="node ${state} ${stage.colour}" data-level="${n}" role="button" tabindex="0"
+              aria-label="${isTheory(n) ? "Guide" : "Level " + label(n)}: ${esc(level.title)}${state === "done" ? ", done" : state === "locked" ? ", locked, you can watch it" : ""}">
+        <circle class="ring" cx="${p.x}" cy="${p.y}" r="31"/>
+        <circle class="lip" cx="${p.x}" cy="${p.y + 5}" r="26" fill="#000"/>
+        <circle class="base" cx="${p.x}" cy="${p.y}" r="26" fill="var(--piste-${stage.colour})"/>
         <text class="num" x="${p.x}" y="${p.y}">${mark}</text>
         <text class="label ${state === "locked" ? "locked" : ""}" x="${lx}" y="${p.y + 5}" text-anchor="${right ? "start" : "end"}">${esc(shortTitle(level.title))}</text>
       </g>`;
   }).join("");
 
-  const riderAt = current ? points[current - 1] : points[count - 1];
-  const riderFrom = arriveFrom ? points[arriveFrom - 1] : riderAt;
+  // The chick stands just beside the current level, on the side away from its label.
+  const at = (q) => `translate(${q.x + (q.x <= W / 2 ? -76 : 32)}px, ${q.y - 30}px)`;
+  const chickAt = current ? points[current - 1] : points[count - 1];
+  const chickFrom = arriveFrom ? points[arriveFrom - 1] : chickAt;
   // Other channels a clip was borrowed from, for the credit line under the map.
   // A course by two teachers names both in course.teacher; they are not guests.
   const guests = [...new Set(levels.map((l) => l.video && l.video.channel).filter(Boolean))]
@@ -571,40 +628,34 @@ function renderMap(arriveFrom) {
     <header class="top">
       <div class="top-row">
         <a class="round" href="../" aria-label="All courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
-        <div class="eyebrow">${esc(show.eyebrow || (course.subject ? course.subject + " masterclass" : "Masterclass"))} · ${esc(course.teacher)}</div>
+        <div class="eyebrow">${esc(course.subject || "Course")} · ${esc(course.teacher)}</div>
       </div>
       <h1>${esc(course.title)}</h1>
       <div class="meter" aria-label="${doneCount} of ${realCount} levels done">
         <div class="bar"><div class="fill" style="width:${(doneCount / realCount) * 100}%"></div></div>
         <span>${doneCount}/${realCount}</span>
       </div>
-      <div class="legend">
-        ${(show.legend || course.stages.map((s) => ({ label: s.name, colour: s.colour }))).map((s) => `<span><i class="dot ${setting.dot(s.colour)}" style="background:var(--piste-${s.colour})"></i>${esc(s.label)}</span>`).join("")}
-      </div>
       ${safetyNotice()}
     </header>
-    <svg class="map" viewBox="0 0 ${W} ${height}" role="group" aria-label="${setting.words.map}">
-      ${setting.scenery(height)}
+    <svg class="map" viewBox="0 0 ${W} ${height}" role="group" aria-label="The course, level by level">
       <path class="trail" d="${trailPath(points)}"/>
       ${donePath ? `<path class="trail-done" d="${donePath}"/>` : ""}
+      ${banners}
       ${nodes}
-      <g class="rider" style="transform: translate(${riderFrom.x}px, ${riderFrom.y - 20}px)">${setting.figure}</g>
+      <g class="chick-at" style="transform: ${at(chickFrom)}"><g class="bob"><svg width="48" height="48" viewBox="0 0 100 100">${chick(false)}</svg></g></g>
     </svg>
     <footer class="foot">
       ${current ? "" : `<div class="finale"><h2>${esc(show.finale?.title || "Course complete.")}</h2><p class="muted">${esc(show.finale?.text || "Every level is done. " + (course.goal || ""))}</p></div>`}
+      <a class="linkish about-link" href="#about">About this course</a>
       <p>An unofficial course put together from
         ${course.channel_url ? `<a href="${esc(course.channel_url)}" target="_blank" rel="noopener">${esc(course.teacher)}'s</a>` : `${esc(course.teacher)}'s`} free YouTube videos.
         ${guests.length ? `With a clip from ${esc(guests.join(" and "))}. ` : ""}All instruction and video is ${several ? "theirs" : "his"}.</p>
-      <button class="linkish" id="reset">Start the course again</button>
-      <div id="reset-confirm"></div>
     </footer>`;
 
-  // Move the rider from the level just finished to the new current one.
-  if (arriveFrom && riderFrom !== riderAt) {
-    const rider = app.querySelector(".rider");
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      rider.style.transform = `translate(${riderAt.x}px, ${riderAt.y - 20}px)`;
-    }));
+  // Move the chick from the level just finished to the new current one.
+  if (arriveFrom && chickFrom !== chickAt) {
+    const bird = app.querySelector(".chick-at");
+    requestAnimationFrame(() => requestAnimationFrame(() => { bird.style.transform = at(chickAt); }));
   }
 
   app.querySelectorAll(".node[role=button]").forEach((node) => {
@@ -612,13 +663,48 @@ function renderMap(arriveFrom) {
     node.addEventListener("click", open);
     node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
   });
-  document.getElementById("reset").addEventListener("click", showResetConfirm);
 
-  // Bring the current level into view (the run is longer than a phone screen).
+  // Bring the current level into view (the path is longer than a phone screen).
   if (current && current > 3) {
     const node = app.querySelector(`.node[data-level="${current}"]`);
     if (node) setTimeout(() => node.scrollIntoView({ block: "center", behavior: arriveFrom ? "smooth" : "auto" }), arriveFrom ? 50 : 0);
   }
+}
+
+// ---- Course intro --------------------------------------------------------------------
+// What you'll learn, the stages, what you need and where you start (when the course says),
+// and the safety notice. Shown before the map the first time, and again from "About this
+// course". Restarting the course lives here, out of the way.
+function renderIntro() {
+  const first = !progress.seen;
+  const listOf = (v) => Array.isArray(v) ? v : v ? [v] : [];
+  const equipment = listOf(show.equipment), before = listOf(show.prerequisite);
+  app.innerHTML = `
+    <section class="intro">
+      <div class="top-row">
+        <a class="round" href="${first ? "../" : "#"}" aria-label="${first ? "All courses" : "Back to the map"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      </div>
+      <div class="hero">${chickSvg("", true)}
+        <div class="eyebrow">${esc(course.subject || "Course")} · ${esc(course.teacher)}</div>
+        <h1>${esc(course.title)}</h1></div>
+      <div class="box"><h2>What you'll learn</h2><p>${esc(course.goal || course.title)}</p></div>
+      <div class="box"><h2>The stages</h2><ul>${course.stages.map((st) => {
+        const tasks = course.levels.slice(st.from - 1, st.to).filter((l) => l.tasks.length).length;
+        return `<li><i style="background:var(--piste-${st.colour})"></i>${esc(st.name)}<span>${tasks ? tasks + (tasks === 1 ? " level" : " levels") : "intro"}</span></li>`;
+      }).join("")}</ul></div>
+      ${equipment.length ? `<div class="box"><h2>What you need</h2><ul>${equipment.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>` : ""}
+      ${before.length ? `<div class="box"><h2>Before you start</h2><ul>${before.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>` : ""}
+      ${safetyNotice()}
+      ${first ? "" : `<div class="foot"><button class="linkish" id="reset">Restart this course</button><div id="reset-confirm"></div></div>`}
+      <div class="dock"><button class="pill go wide" id="begin" style="--tone:var(--ice);--tone-ink:#fff">${first ? "Start the course" : "Back to the map"}</button></div>
+    </section>`;
+  window.scrollTo(0, 0);
+  document.getElementById("begin").onclick = () => {
+    if (first) { progress.seen = true; saveProgress(); }
+    if (location.hash) location.hash = ""; else route();
+  };
+  const reset = document.getElementById("reset");
+  if (reset) reset.addEventListener("click", showResetConfirm);
 }
 
 // A course that can hurt you carries a safety notice (display.safety in course.json).
@@ -638,7 +724,7 @@ function showResetConfirm() {
     <div class="confirm"><p>Clear every tick and start again from level 1?</p>
       <div class="row"><button class="small-btn" id="reset-yes">Yes, start again</button>
       <button class="small-btn" id="reset-no">Keep my progress</button></div></div>`;
-  document.getElementById("reset-yes").onclick = () => { progress = { done: [], ticks: {} }; saveProgress(); window.scrollTo(0, 0); renderMap(); };
+  document.getElementById("reset-yes").onclick = () => { progress = { done: [], ticks: {}, seen: true }; saveProgress(); window.scrollTo(0, 0); location.hash = ""; route(); };
   document.getElementById("reset-no").onclick = () => { document.getElementById("reset-confirm").innerHTML = ""; };
 }
 
@@ -670,11 +756,11 @@ function levelShell(n, body, quiet) {
 
 function renderLevel(n) {
   const level = course.levels[n - 1];
-  if (!level || !isOpen(n)) { location.hash = ""; return; }
+  if (!level) { location.hash = ""; return; }
   const v = level.video;
   // A theory level has nothing to tick: watching (or skipping) the video finishes it.
   const theory = isTheory(n);
-  const next = () => { if (theory) finishLevel(n); else showTasks(n); };
+  const next = () => { if (theory && isOpen(n)) finishLevel(n); else if (theory) location.hash = ""; else showTasks(n); };
   if (!v) { next(); return; }
   app.innerHTML = levelShell(n, `
     <div class="video" id="video">
@@ -714,8 +800,68 @@ function renderLevel(n) {
 
 // Mark a level done (once) and go back to the map, where the figure moves on.
 function finishLevel(n) {
-  if (!isDone(n)) { progress.done.push(n); saveProgress(); arriving = n; }
+  const fresh = !isDone(n);
+  if (fresh) { progress.done.push(n); saveProgress(); arriving = n; }
   if (location.hash) location.hash = ""; else route();
+  if (fresh && !isTheory(n)) celebrate(n);
+}
+
+// ---- Celebration ------------------------------------------------------------------------
+// The chick hops and confetti falls. Finishing a stage adds a badge; finishing the course
+// shows the course's own closing words. A short chime plays unless muted (saved on this phone).
+function celebrate(n) {
+  const stage = stageOf(n), next = currentLevel();
+  let stageDone = true;
+  for (let k = stage.from; k <= stage.to; k++) if (!isDone(k)) stageDone = false;
+  const courseDone = !next;
+  let muted = loadSetting("choopy-muted", "no") === "yes";
+  document.querySelectorAll(".party").forEach((old) => old.remove());
+  const box = document.createElement("div");
+  box.className = "party";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-label", "Level complete");
+  const cheers = ["Nice work!", "You're getting it.", "One step closer.", "Keep that up!", "Smooth."];
+  box.innerHTML = `
+    <button class="round mute" id="mute" aria-label="${muted ? "Sound off" : "Sound on"}">${muted ? "🔇" : "🔊"}</button>
+    ${chickSvg("big", true)}
+    ${stageDone && !courseDone ? `<span class="stage-badge">★ ${esc(stage.name)} complete</span>` : ""}
+    <h2>${courseDone ? esc(show.finale?.title || "Course complete!") : `Level ${label(n)} done!`}</h2>
+    <p>${courseDone ? esc(show.finale?.text || "Every level is done.") : cheers[n % cheers.length]}</p>
+    <div class="actions">
+      ${next ? `<button class="pill go wide" id="party-next">Next level</button>` : ""}
+      <button class="skip" id="party-map">Back to the map</button>
+    </div>`;
+  const colours = ["#38a3f1", "#ffd43b", "#ff8a00", "#9ad5fb", "#1e7fc8"];
+  for (let i = 0; i < (stageDone ? 70 : 40); i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    c.style.cssText = `left:${Math.random() * 100}%;background:${colours[i % colours.length]};animation-duration:${1.8 + Math.random() * 1.6}s;animation-delay:${Math.random() * 0.5}s`;
+    box.appendChild(c);
+  }
+  document.body.appendChild(box);
+  const close = () => box.remove();
+  document.getElementById("party-map").onclick = close;
+  const nextBtn = document.getElementById("party-next");
+  if (nextBtn) nextBtn.onclick = () => { close(); location.hash = "level-" + shown(next); };
+  document.getElementById("mute").onclick = (e) => {
+    muted = !muted; saveSetting("choopy-muted", muted ? "yes" : "no");
+    e.currentTarget.textContent = muted ? "🔇" : "🔊";
+    e.currentTarget.setAttribute("aria-label", muted ? "Sound off" : "Sound on");
+  };
+  if (!muted) chime(stageDone);
+}
+
+function chime(big) {                     // a few rising notes, made in the browser (no sound file)
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = big ? [523, 659, 784, 1047] : [659, 784, 1047];
+    notes.forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.11;
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.4);
+    });
+  } catch (e) { /* no sound */ }
 }
 
 // Saved counts for a level's tasks. Older saves held true/false ticks: true counts as done.
@@ -750,9 +896,11 @@ function showTasks(n) {
       </div>`;
   };
   const allDone = () => counts.every((c, i) => c >= level.tasks[i].count);
+  const locked = !isOpen(n);
 
   app.innerHTML = levelShell(n, `
-    <div class="goals" id="goals">${level.tasks.map(goalHtml).join("")}</div>
+    ${locked ? `<p class="lock-note">🔒 Finish the level before this one to unlock these tasks.</p>` : ""}
+    <div class="goals ${locked ? "locked" : ""}" id="goals">${level.tasks.map(goalHtml).join("")}</div>
     ${level.video ? `<button class="skip" id="rewatch">Watch the video again</button>` : ""}
     <div class="dock"><button class="pill go wide" id="complete"></button></div>`, true);
   window.scrollTo(0, 0);
@@ -762,7 +910,8 @@ function showTasks(n) {
 
   const complete = document.getElementById("complete");
   const refreshDock = () => {
-    if (isDone(n)) { complete.textContent = setting.words.back; complete.disabled = false; }
+    if (locked) { complete.textContent = "Locked for now"; complete.disabled = true; }
+    else if (isDone(n)) { complete.textContent = "Back to the map"; complete.disabled = false; }
     else { complete.textContent = allDone() ? "Complete level" : "Finish every task to move on"; complete.disabled = !allDone(); }
   };
   refreshDock();
@@ -772,7 +921,7 @@ function showTasks(n) {
   const goals = document.getElementById("goals");
   goals.addEventListener("click", (e) => {
     const btn = e.target.closest(".counter, .undo");
-    if (!btn) return;
+    if (!btn || locked) return;
     const i = Number(btn.dataset.i), target = level.tasks[i].count;
     if (btn.classList.contains("undo")) counts[i] = Math.max(0, counts[i] - 1);
     else if (target === 1) counts[i] = counts[i] ? 0 : 1;
@@ -909,6 +1058,7 @@ function route() {
   stopPlayer();
   const m = location.hash.match(/^#level-(\d+)$/);
   if (m) renderLevel(Number(m[1]) + intro);
+  else if (location.hash === "#about" || !progress.seen) renderIntro();
   else { const from = arriving; arriving = null; renderMap(from); }
 }
 
@@ -922,17 +1072,11 @@ function route() {
   show = course.display || {};
   intro = course.levels.length > 1 && isTheory(1) ? 1 : 0;
   // The course's setting. An unknown or missing theme falls back to the snow run.
-  if (Object.hasOwn(SETTINGS, show.theme) && show.theme !== "snow") {
-    setting = SETTINGS[show.theme];
-    document.documentElement.dataset.setting = show.theme;
-    // The browser's top bar takes the page's ground colour (the gym page has a light and a dark one).
-    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-    const ground = { cube: "#121316", cards: "#0f3b2d", gym: dark ? "#1b1612" : "#f6f1e7",
-                     circus: dark ? "#1a1228" : "#fdf6ec" }[show.theme];
-    document.querySelector('meta[name="theme-color"]').content = ground;
-  }
+  if (Object.hasOwn(SETTINGS, show.theme) && show.theme !== "snow") setting = SETTINGS[show.theme];
+  paintStages();
   STORE = OLD_STORE_NAMES[course.slug] || `masterclass-${course.slug}-v1`;
   loadProgress();
+  saveSetting("choopy-last", course.slug);   // the home page's "Continue" card opens this course
   document.title = course.title;
   window.addEventListener("hashchange", route);
   route();

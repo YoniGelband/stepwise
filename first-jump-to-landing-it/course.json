@@ -51,7 +51,8 @@
     "finale": {
       "title": "Landed.",
       "text": "Every level is done. Keep it safe and keep it clean."
-    }
+    },
+    "card_goal": "Land a backflip"
   },
   "levels": [
     {

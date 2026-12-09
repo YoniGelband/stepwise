@@ -3,32 +3,40 @@
     "slug": "first-slides-to-carving",
     "subject": "Snowboarding",
     "title": "First slides to carving",
+    "goal": "Carve on a snowboard",
     "teacher": "Malcolm Moore",
     "levels": 17,
-    "video": "lpx2kH96L_A"
+    "video": "lpx2kH96L_A",
+    "cover": true
   },
   {
     "slug": "first-solve-to-under-1-minute",
     "subject": "Rubik's Cube",
     "title": "First solve to under 1 minute",
+    "goal": "Solve a Rubik's Cube",
     "teacher": "Leila Gharani",
     "levels": 12,
-    "video": "0Ti5CKsQLts"
+    "video": "0Ti5CKsQLts",
+    "cover": true
   },
   {
     "slug": "first-throw-to-3-balls",
     "subject": "Juggling",
     "title": "First throw to 3 balls",
+    "goal": "Juggle 3 balls nonstop",
     "teacher": "Juggling with Jeremiah",
     "levels": 10,
-    "video": "Eg0k9cZWUDY"
+    "video": "Eg0k9cZWUDY",
+    "cover": true
   },
   {
     "slug": "first-jump-to-landing-it",
     "subject": "Backflip",
     "title": "First jump to landing it",
+    "goal": "Land a backflip",
     "teacher": "Bob Reese",
     "levels": 14,
-    "video": "YW8FPY7VGjE"
+    "video": "YW8FPY7VGjE",
+    "cover": true
   }
 ]

@@ -57,7 +57,8 @@
     "finale": {
       "title": "Under 1 minute.",
       "text": "Every level is done. Scramble it and go again."
-    }
+    },
+    "card_goal": "Solve a Rubik's Cube"
   },
   "levels": [
     {

@@ -61,7 +61,8 @@
       "title": "You can carve.",
       "text": "Every level is done. Go and leave some pencil lines."
     },
-    "safety": "Snowboarding can cause serious injury. Wear a helmet and wrist guards, stay on slopes that match your level, and follow the resort's rules. This course does not replace a qualified instructor. You ride at your own risk."
+    "safety": "Snowboarding can cause serious injury. Wear a helmet and wrist guards, stay on slopes that match your level, and follow the resort's rules. This course does not replace a qualified instructor. You ride at your own risk.",
+    "card_goal": "Carve on a snowboard"
   },
   "levels": [
     {

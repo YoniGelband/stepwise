@@ -43,7 +43,8 @@
     "finale": {
       "title": "30 catches.",
       "text": "Every level is done. Pick them up and go again."
-    }
+    },
+    "card_goal": "Juggle 3 balls nonstop"
   },
   "levels": [
     {
