@@ -6,6 +6,25 @@
     "goal": "Carve on a snowboard",
     "teacher": "Malcolm Moore",
     "levels": 17,
+    "practice": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
     "video": "lpx2kH96L_A",
     "cover": true
   },
@@ -16,6 +35,19 @@
     "goal": "Solve a Rubik's Cube",
     "teacher": "Leila Gharani",
     "levels": 12,
+    "practice": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
     "video": "0Ti5CKsQLts",
     "cover": true
   },
@@ -26,6 +58,17 @@
     "goal": "Juggle 3 balls nonstop",
     "teacher": "Juggling with Jeremiah",
     "levels": 10,
+    "practice": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "video": "Eg0k9cZWUDY",
     "cover": true
   },
@@ -36,6 +79,20 @@
     "goal": "Land a backflip",
     "teacher": "Bob Reese",
     "levels": 14,
+    "practice": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
     "video": "YW8FPY7VGjE",
     "cover": true
   }

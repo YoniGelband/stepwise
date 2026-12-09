@@ -292,6 +292,7 @@ body.lock { overflow: hidden; }
 <body>
 <main class="wrap" id="app"><p class="muted" style="padding-top:24px">Loading the course…</p></main>
 
+<script src="../choopy-art.js"></script>
 <script>
 // ---------------------------------------------------------------------------
 // The masterclass page. Three parts:
@@ -347,18 +348,11 @@ function currentLevel() {               // the first level not yet done
 }
 
 // ---- The chick -----------------------------------------------------------------
-// Choopy, the yellow chick. `cheer` raises its wings and opens its beak.
-function chick(cheer) {
-  const wings = cheer
-    ? `<path d="M20 50c-10-6-14-18-8-20 5 1 9 9 12 15z" fill="#FFC21A"/><path d="M80 50c10-6 14-18 8-20-5 1-9 9-12 15z" fill="#FFC21A"/>`
-    : `<path d="M17 58c-6 2-8 10-4 12 4-1 7-5 8-9z" fill="#FFC21A"/><path d="M83 58c6 2 8 10 4 12-4-1-7-5-8-9z" fill="#FFC21A"/>`;
-  return `<ellipse cx="50" cy="56" rx="34" ry="32" fill="#FFD43B"/><path d="M47 22c2-8 8-10 10-6-4 0-6 3-6 7z" fill="#FFB800"/>
-    <circle cx="40" cy="50" r="5" fill="#1F2A37"/><circle cx="60" cy="50" r="5" fill="#1F2A37"/>
-    <circle cx="41.5" cy="48.5" r="1.6" fill="#fff"/><circle cx="61.5" cy="48.5" r="1.6" fill="#fff"/>
-    <path d="${cheer ? "M44 58q6 9 12 0z" : "M45 58l5 6 5-6z"}" fill="#FF8A00"/>
-    <ellipse cx="32" cy="62" rx="5" ry="3" fill="#FFB3A7" opacity=".7"/><ellipse cx="68" cy="62" rx="5" ry="3" fill="#FFB3A7" opacity=".7"/>
-    <path d="M42 87v5m-3 0h6M58 87v5m-3 0h6" stroke="#FF8A00" stroke-width="2.5" stroke-linecap="round"/>${wings}`;
-}
+// Choopy, the yellow chick, comes from choopy-art.js (window.Choopy), shared with the home page.
+// `cheer` raises its wings and opens its beak. skillArt() is the chick playing this course's
+// skill (on a snowboard, juggling, ...), for the map and the intro.
+const chick = Choopy.chick;
+const skillArt = (scene, attrs) => Choopy.artSvg(course.subject, scene, attrs);
 const chickSvg = (cls, cheer) => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${chick(cheer)}</svg>`;
 
 // ---- Stage colours ------------------------------------------------------------------
@@ -614,7 +608,16 @@ function renderMap(arriveFrom) {
   }).join("");
 
   // The chick stands just beside the current level, on the side away from its label.
-  const at = (q) => `translate(${q.x + (q.x <= W / 2 ? -76 : 32)}px, ${q.y - 30}px)`;
+  // The picture is 80 wide, with its feet near its bottom. It stands beside the bubble (ring
+  // radius 31) on the side away from the label. Near the map's edge there is less room, so it
+  // shrinks to fit (never below 44) instead of hanging off the screen. Size is a scale in the
+  // transform, so the slide to the next level animates position and size together.
+  const at = (q) => {
+    const left = q.x <= W / 2, room = left ? q.x - 35 : W - (q.x + 35);
+    const size = Math.min(80, Math.max(44, room));
+    const x = left ? Math.max(0, q.x - 35 - size) : Math.min(W - size, q.x + 35);
+    return `translate(${x}px, ${q.y + 21 - size * 0.89}px) scale(${size / 80})`;
+  };
   const chickAt = current ? points[current - 1] : points[count - 1];
   const chickFrom = arriveFrom ? points[arriveFrom - 1] : chickAt;
   // Other channels a clip was borrowed from, for the credit line under the map.
@@ -642,7 +645,7 @@ function renderMap(arriveFrom) {
       ${donePath ? `<path class="trail-done" d="${donePath}"/>` : ""}
       ${banners}
       ${nodes}
-      <g class="chick-at" style="transform: ${at(chickFrom)}"><g class="bob"><svg width="48" height="48" viewBox="0 0 100 100">${chick(false)}</svg></g></g>
+      <g class="chick-at" style="transform: ${at(chickFrom)}"><g class="${Choopy.artKey(course.subject) === "default" ? "bob" : ""}">${skillArt(false, 'width="80" height="80"')}</g></g>
     </svg>
     <footer class="foot">
       ${current ? "" : `<div class="finale"><h2>${esc(show.finale?.title || "Course complete.")}</h2><p class="muted">${esc(show.finale?.text || "Every level is done. " + (course.goal || ""))}</p></div>`}
@@ -684,7 +687,7 @@ function renderIntro() {
       <div class="top-row">
         <a class="round" href="${first ? "../" : "#"}" aria-label="${first ? "All courses" : "Back to the map"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
       </div>
-      <div class="hero">${chickSvg("", true)}
+      <div class="hero">${skillArt(true)}
         <div class="eyebrow">${esc(course.subject || "Course")} · ${esc(course.teacher)}</div>
         <h1>${esc(course.title)}</h1></div>
       <div class="box"><h2>What you'll learn</h2><p>${esc(course.goal || course.title)}</p></div>
@@ -801,7 +804,9 @@ function renderLevel(n) {
 // Mark a level done (once) and go back to the map, where the figure moves on.
 function finishLevel(n) {
   const fresh = !isDone(n);
-  if (fresh) { progress.done.push(n); saveProgress(); arriving = n; }
+  // Finishing a level also counts as having seen the intro, so someone who came straight to a
+  // level from a shared link goes on to the map, not to the course's intro screen.
+  if (fresh) { progress.done.push(n); progress.seen = true; saveProgress(); arriving = n; }
   if (location.hash) location.hash = ""; else route();
   if (fresh && !isTheory(n)) celebrate(n);
 }
@@ -1060,6 +1065,7 @@ function route() {
   if (m) renderLevel(Number(m[1]) + intro);
   else if (location.hash === "#about" || !progress.seen) renderIntro();
   else { const from = arriving; arriving = null; renderMap(from); }
+  Choopy.animate();   // set the chick moving (or, with reduced motion, draw the juggler once)
 }
 
 (async function start() {

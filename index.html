@@ -67,34 +67,13 @@ section { display: grid; gap: 14px; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .welcome svg { animation: none; } }
 
-/* ---- The chick playing with its skill on each course card ---- */
+/* The chick playing with its skill on each card: drawn and moved by choopy-art.js. */
 .course .art { overflow: hidden; }
-/* Snowboard: the chick rides, rocking on the board, with snow rushing past. */
-.ride { animation: ride 2.4s ease-in-out infinite; transform-origin: 60px 100px; transform-box: view-box; }
-@keyframes ride { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(3deg) translateY(-3px); } }
-.snow { animation: snow 1.2s linear infinite; }
-@keyframes snow { from { transform: translateX(30px); opacity: 0; } 30% { opacity: 1; } to { transform: translateX(-60px); opacity: 0; } }
-/* Cube: the chick turns the top row every few seconds. */
-.toprow { animation: twist 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes twist { 0%, 60% { transform: scaleX(1); } 70% { transform: scaleX(0.1); } 80%, 100% { transform: scaleX(1); } }
-/* Backflip, seen from the side: crouch, wings up, jump, turn over backwards (head towards the back), land with a squash. Every 6 s. */
-.flip { animation: flip 6s infinite; transform-origin: 60px 74px; transform-box: view-box; }
-@keyframes flip {
-  0%, 50% { transform: translateY(0) rotate(0) scale(1, 1); animation-timing-function: ease-in; }
-  56% { transform: translateY(6px) rotate(0) scale(1.08, .86); animation-timing-function: ease-out; }
-  62% { transform: translateY(-16px) rotate(-90deg) scale(.96, 1.04); animation-timing-function: linear; }
-  70% { transform: translateY(-18px) rotate(-250deg) scale(1, 1); animation-timing-function: ease-in; }
-  76% { transform: translateY(0) rotate(-360deg) scale(1, 1); }
-  80% { transform: translateY(5px) rotate(-360deg) scale(1.1, .86); }
-  86%, 100% { transform: translateY(0) rotate(-360deg) scale(1, 1); }
-}
-.flapwing { animation: flap 6s infinite; transform-origin: 56px 72px; transform-box: view-box; }
-@keyframes flap { 0%, 50% { transform: rotate(0); } 56% { transform: rotate(40deg); } 62%, 72% { transform: rotate(-110deg); } 80%, 100% { transform: rotate(0); } }
-@media (prefers-reduced-motion: reduce) { .ride, .snow, .toprow, .flip, .flapwing { animation: none; } }
 </style>
 </head>
 <body>
 <main class="wrap" id="app"></main>
+<script src="choopy-art.js"></script>
 <script>
 // The home page: a welcome screen on the first visit, then "Continue" and every course in courses.json.
 // Each course lives in its own folder and keeps its progress on this phone under its own name.
@@ -106,113 +85,8 @@ const read = (key) => { try { return localStorage.getItem(key); } catch (e) { re
 const write = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
 const app = document.getElementById("app");
 
-// ---- The chick, and the chick doing each skill -------------------------------------
-// noWings leaves the wings off, for a picture that draws its own moving wings (the juggler).
-function chick(cheer, noWings) {
-  const wings = noWings ? "" : cheer
-    ? `<path d="M20 50c-10-6-14-18-8-20 5 1 9 9 12 15z" fill="#FFC21A"/><path d="M80 50c10-6 14-18 8-20-5 1-9 9-12 15z" fill="#FFC21A"/>`
-    : `<path d="M17 58c-6 2-8 10-4 12 4-1 7-5 8-9z" fill="#FFC21A"/><path d="M83 58c6 2 8 10 4 12-4-1-7-5-8-9z" fill="#FFC21A"/>`;
-  return `<ellipse cx="50" cy="56" rx="34" ry="32" fill="#FFD43B"/><path d="M47 22c2-8 8-10 10-6-4 0-6 3-6 7z" fill="#FFB800"/>
-    <circle cx="40" cy="50" r="5" fill="#1F2A37"/><circle cx="60" cy="50" r="5" fill="#1F2A37"/>
-    <circle cx="41.5" cy="48.5" r="1.6" fill="#fff"/><circle cx="61.5" cy="48.5" r="1.6" fill="#fff"/>
-    <path d="${cheer ? "M44 58q6 9 12 0z" : "M45 58l5 6 5-6z"}" fill="#FF8A00"/>
-    <ellipse cx="32" cy="62" rx="5" ry="3" fill="#FFB3A7" opacity=".7"/><ellipse cx="68" cy="62" rx="5" ry="3" fill="#FFB3A7" opacity=".7"/>
-    <path d="M42 87v5m-3 0h6M58 87v5m-3 0h6" stroke="#FF8A00" stroke-width="2.5" stroke-linecap="round"/>${wings}`;
-}
-// The chick from the side, facing right: the backflip uses it so the turn reads as a flip, not a cartwheel.
-const SIDE_CHICK = `
-  <path d="M52 100v7m-3 0h7M64 100v7m-3 0h7" stroke="#FF8A00" stroke-width="2.5" stroke-linecap="round"/>
-  <ellipse cx="60" cy="74" rx="30" ry="28" fill="#FFD43B"/>
-  <path d="M58 46c1-8 7-11 10-7-4 0-6 3-6 7z" fill="#FFB800"/>
-  <path d="M86 66l12 5-12 5z" fill="#FF8A00"/>
-  <circle cx="76" cy="64" r="4.6" fill="#1F2A37"/><circle cx="77.4" cy="62.6" r="1.5" fill="#fff"/>
-  <ellipse cx="78" cy="76" rx="4.5" ry="2.8" fill="#FFB3A7" opacity=".7"/>
-  <g class="flapwing"><path d="M56 72c-14-2-20 8-16 14 6 2 14-2 18-8z" fill="#FFC21A"/></g>`;
-const CUBE_COLOURS = ["#38A3F1", "#FFD43B", "#E0312F", "#2E9D5B", "#FF8A1F", "#fff"];
-const cubeCell = (r, c) => `<rect x="${3 + c * 13}" y="${3 + r * 13}" width="11" height="11" rx="2" fill="${CUBE_COLOURS[(r * 3 + c * 2) % 6]}"/>`;
-
-// Each picture is the chick (in a 120-unit box) playing with its skill. The CSS below moves them;
-// the juggler is moved frame by frame by jugglerFrame().
-const ART = {
-  snowboarding: `<g class="snow"><path d="M96 70h16M100 82h12M94 94h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
-    <g class="ride"><g transform="translate(20 8) scale(0.8)">${chick(true)}</g>
-    <path d="M14 102 q46 8 92 0" stroke="#1E7FC8" stroke-width="8" fill="none" stroke-linecap="round"/></g>
-    <path d="M0 114c40-6 80-6 120 0" stroke="#fff" stroke-width="6" fill="none"/>`,
-  cube: `<g transform="translate(4 6) scale(0.84)">${chick(false)}</g>
-    <g transform="translate(62 62)"><rect width="42" height="42" rx="7" fill="#1F2A37"/>
-    <g class="toprow">${[0, 1, 2].map((c) => cubeCell(0, c)).join("")}</g>
-    ${[1, 2].map((r) => [0, 1, 2].map((c) => cubeCell(r, c)).join("")).join("")}</g>`,
-  juggling: `<g transform="translate(22 34) scale(0.76)">${chick(false, true)}</g>
-    <path class="wingL" stroke="#F2A900" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <path class="wingR" stroke="#F2A900" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <circle class="b0" r="6" fill="#E0312F"/><circle class="b1" r="6" fill="#38A3F1"/><circle class="b2" r="6" fill="#2E9D5B"/>`,
-  backflip: `<path d="M8 112h104" stroke="#cfe3f3" stroke-width="5" stroke-linecap="round"/><g class="flip">${SIDE_CHICK}</g>`,
-  default: `<g transform="translate(10 10) scale(1)">${chick(true)}</g>`,
-};
-function artKey(course) {
-  const s = (course.subject || "").toLowerCase();
-  return s.includes("snow") ? "snowboarding" : s.includes("cube") ? "cube" : s.includes("juggl") ? "juggling"
-    : s.includes("flip") ? "backflip" : "default";
-}
-function artFor(course) {
-  return `<svg viewBox="0 0 120 120" aria-hidden="true">${ART[artKey(course)]}</svg>`;
-}
-
-// ---- The juggler: a real 3-ball cascade ---------------------------------------------
-// The wings take turns throwing, one throw every T seconds. A ball leaves the inside of one wing, arcs
-// over the head and lands on the outside of the other wing, which scoops it inward (a small dip) and
-// throws it again. After N throws the chick holds the balls and rests; the next round starts from the
-// other wing, which is how the balls ended up, so nothing jumps between rounds.
-const JUGGLE = { T: 0.32, N: 9, CYCLE: 7, SHOULDER: [[38, 76], [82, 76]], IN: [[50, 88], [70, 88]], OUT: [[30, 88], [90, 88]] };
-const lerp = (a, b, s) => a + (b - a) * s;
-function jugglerState(time) {
-  const { T, N, CYCLE, IN, OUT } = JUGGLE;
-  const h0 = Math.floor(time / CYCLE) % 2, t = (time % CYCLE) / T;
-  const balls = [0, 1, 2].map((i) => {
-    const u = t - i;                                     // ball i is first thrown at throw i
-    if (u < 0) return { rest: (h0 + i) % 2, n: i };
-    const k = Math.floor(u / 3), n = i + 3 * k, r = u - 3 * k;
-    if (n >= N) return { rest: (h0 + n) % 2, n };        // the round is over: held, waiting
-    const from = (h0 + n) % 2, to = 1 - from;
-    if (r < 2) {                                         // in the air for two beats
-      const s = r / 2;
-      return { pos: [lerp(IN[from][0], OUT[to][0], s), IN[from][1] - 312 * s * (1 - s)], to, s };
-    }
-    const s = r - 2;                                     // caught: scooped from outside to inside
-    return { pos: [lerp(OUT[to][0], IN[to][0], s), IN[to][1] + 7 * Math.sin(Math.PI * s)], hand: to };
-  });
-  // Balls resting in the same wing sit side by side.
-  [0, 1].forEach((h) => balls.filter((b) => b.rest === h).sort((a, b) => a.n - b.n)
-    .forEach((b, j) => { b.pos = [IN[h][0] + (h ? 1 : -1) * j * 9, IN[h][1] - j * 2]; b.hand = h; }));
-  // Each wing is where its ball is; with no ball, it reaches out to catch the one coming in.
-  const hands = [0, 1].map((h) => {
-    const held = balls.find((b) => b.hand === h);
-    if (held) return [held.pos[0], held.pos[1] + 4];
-    const incoming = balls.find((b) => b.to === h && b.s > 0.5);
-    if (incoming) { const s = (incoming.s - 0.5) * 2; return [lerp(IN[h][0], OUT[h][0], s), IN[h][1] + 4 - 3 * s]; }
-    return [IN[h][0], IN[h][1] + 4];
-  });
-  return { balls, hands };
-}
-function jugglerFrame(time) {
-  const arts = document.querySelectorAll(".art-juggling");
-  if (!arts.length) return;
-  const { balls, hands } = jugglerState(time);
-  arts.forEach((art) => {
-    balls.forEach((b, i) => { const c = art.querySelector(".b" + i); c.setAttribute("cx", b.pos[0]); c.setAttribute("cy", b.pos[1]); });
-    ["wingL", "wingR"].forEach((name, h) => {
-      const [sx, sy] = JUGGLE.SHOULDER[h], [hx, hy] = hands[h];
-      const ex = (sx + hx) / 2 + (h ? 6 : -6), ey = (sy + hy) / 2 + 4;   // a slight elbow bend
-      art.querySelector("." + name).setAttribute("d", `M${sx} ${sy} Q${ex} ${ey} ${hx} ${hy}`);
-    });
-  });
-}
-// Move the juggler every frame; with reduced motion, draw it once, holding the balls.
-function startJuggler() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { jugglerFrame(0); return; }
-  const tick = (ms) => { jugglerFrame(ms / 1000); requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-}
+// The chick, and the chick playing each course's skill, come from choopy-art.js (window.Choopy).
+const chick = Choopy.chick;
 
 // ---- Progress, read from what each course page saved on this phone -------------------
 const OLD_STORE_NAMES = { "first-slides-to-carving": "mm-carving-progress-v1" };
@@ -223,14 +97,20 @@ function doneLevels(slug) {
   } catch (e) { return []; }
 }
 
+// The levels with something to practice (`practice` in courses.json). Guide levels, videos with
+// no tasks, don't count, so the card says "3 of 12" just like the course page's own meter.
+// A card published before `practice` existed counts every level.
+const practiceOf = (c) => c.practice || Array.from({ length: c.levels }, (_, i) => i + 1);
+const practiceDone = (c) => { const done = doneLevels(c.slug); return practiceOf(c).filter((n) => done.includes(n)).length; };
+
 function courseCard(c) {
-  const done = doneLevels(c.slug).filter((n) => n <= c.levels).length;
+  const total = practiceOf(c).length, done = practiceDone(c);
   const state = done === 0 ? `<span class="state start">Start</span>`
-    : done >= c.levels ? `<span class="state">Complete ✓</span>`
-    : `<div class="bar" aria-hidden="true"><i style="width:${(done / c.levels) * 100}%"></i></div><span class="state">${done} of ${c.levels} levels</span>`;
+    : done >= total ? `<span class="state">Complete ✓</span>`
+    : `<div class="bar" aria-hidden="true"><i style="width:${(done / total) * 100}%"></i></div><span class="state">${done} of ${total} levels</span>`;
   return `
     <a class="course" href="${encodeURIComponent(c.slug)}/">
-      <div class="art art-${artKey(c)}">${artFor(c)}</div>
+      <div class="art">${Choopy.artSvg(c.subject, true)}</div>
       <div class="text">
         <h2>${esc(c.goal || c.title)}</h2>
         ${state}
@@ -242,8 +122,9 @@ function courseCard(c) {
 async function continueCard(courses) {
   const last = courses.find((c) => c.slug === read("choopy-last"));
   if (!last) return "";
-  const done = doneLevels(last.slug);
-  if (done.length >= last.levels) return "";
+  const done = doneLevels(last.slug).filter((n) => n <= last.levels);
+  // Finished means every practice level is done, the same rule as the course card's "Complete ✓".
+  if (practiceDone(last) >= practiceOf(last).length) return "";
   let next = 1;
   while (done.includes(next)) next++;
   let levelName = "";
@@ -257,7 +138,7 @@ async function continueCard(courses) {
         <small>CONTINUE</small>
         <h2>${esc(last.goal || last.title)}</h2>
         <p>${levelName ? `Next: ${esc(levelName)}` : `Level ${next}`}</p>
-        <div class="bar" aria-hidden="true"><i style="width:${(done.length / last.levels) * 100}%"></i></div>
+        <div class="bar" aria-hidden="true"><i style="width:${(practiceDone(last) / practiceOf(last).length) * 100}%"></i></div>
         <a class="go" href="${encodeURIComponent(last.slug)}/">Continue</a>
       </div>
     </section>`;
@@ -292,10 +173,22 @@ async function home() {
       <h2 class="section-title">${cont ? "All courses" : "Pick a skill"}</h2>
       <div class="courses">${courses.map(courseCard).join("")}</div>
     </section>`;
+  Choopy.animate();
 }
 
-if (read("choopy-welcomed") === "yes" || read("choopy-last")) home(); else welcome();
-startJuggler();
+// The welcome screen is for first visits only. Someone who already has progress in any course
+// (saved before the welcome screen existed, so without the "welcomed" mark) goes straight in.
+function hasAnyProgress() {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key.startsWith("masterclass-") || Object.values(OLD_STORE_NAMES).includes(key)) return true;
+    }
+  } catch (e) { /* storage blocked: treat as a first visit */ }
+  return false;
+}
+
+if (read("choopy-welcomed") === "yes" || read("choopy-last") || hasAnyProgress()) home(); else welcome();
 </script>
 </body>
 </html>
